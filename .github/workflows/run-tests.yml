@@ -1,0 +1,19 @@
+name: Run Tests
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Code
+        uses: actions/checkout@v7
+
+      - name: Install Go
+        uses: actions/setup-go@v7
+
+      - name: Install Dependencies 
+        run: go get
+
+      - name: run tests
+        run: go test ./... -v
