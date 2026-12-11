@@ -1,0 +1,10 @@
+name: Test 2
+
+on: issues
+
+jobs:
+  issue-details:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue Details
+        run: echo "{{ toJSON(github.event.issue) }}"
