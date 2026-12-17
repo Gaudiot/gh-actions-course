@@ -1,27 +1,18 @@
-name: Demo action
+name: Deploy server
 
 on:
-  pull_request:
-    types:
-      - opened
-  workflow_dispatch:
   push: 
     branches:
       - main
-    paths-ignore:
-      - '.github/workflows/*'
 
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: Event Metadata
-        run: echo "${{ toJSON(github.event) }}"
-
       - name: Install Golang
         uses: actions/setup-go@v7
         with:
-          go-version: '1.27.4' 
+          go-version: '1.27.4'
 
       - name: Get Code
         uses: actions/checkout@v7
@@ -29,11 +20,41 @@ jobs:
       - name: Install Dependencies
         run: go get .
 
-      - name: Test Code
+      - name: Lint
+        run: go vet ./...
+
+      - name: Test
         run: go test ./...
 
-      - name: Build
-        run: go build -v ./...
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install Golang
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.4'
 
+      - name: Get Code
+        uses: actions/checkout@v7
+
+      - name: Install Dependencies
+        run: go get .
+
+      - name: Build
+        run: go build -o bin/dist .
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: dist-files
+          path: |
+            bin
+            go.mod
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy
         run: echo "Deploying..."
