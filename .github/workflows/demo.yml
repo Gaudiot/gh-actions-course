@@ -29,6 +29,8 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
+    outputs:
+      script-file: ${{ steps.publish.outputs.something }}
     steps:
       - name: Install Golang
         uses: actions/setup-go@v7
@@ -43,6 +45,10 @@ jobs:
 
       - name: Build
         run: go build -o bin/dist .
+
+      - name: Publish Math file name
+        id: publish
+        run: find src/math.go -type f -execdir echo 'something={}' >> $GITHUB_OUTPUT ';'
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v7
@@ -61,6 +67,9 @@ jobs:
 
       - name: Output contents
         run: ls
+
+      - name: Output File Name
+        run: echo "${{ needs.build.outputs.script-file }}"
 
       - name: Deploy
         run: echo "Deploying..."
