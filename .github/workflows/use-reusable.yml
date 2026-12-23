@@ -24,7 +24,7 @@ jobs:
 
       - name: define text
         id: text
-        run: echo 'text={}' >> $GITHUB_OUTPUT ';'
+        run: echo 'text=abacate' >> '$GITHUB_OUTPUT'
   
   deploy:
     needs: test
