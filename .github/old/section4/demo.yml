@@ -1,0 +1,91 @@
+name: Deploy server
+
+on:
+  push: 
+    branches:
+      - main
+
+env:
+  API_KEY: fake-api-key
+  SUPER_SECRET_KEY: ${{ secrets.SUPER_SECRET_KEY }}
+
+jobs:
+  test:
+    environment: testing
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Code
+        uses: actions/checkout@v7
+
+      - name: Install Golang
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.4'
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+          cache: true
+
+      - name: Install Dependencies
+        run: go mod download
+
+      - name: Lint
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      - name: Test Env
+        run: | 
+          echo "${{ env.API_KEY }} or $API_KEY"
+          echo "${{ env.SUPER_SECRET_KEY }} or $SUPER_SECRET_KEY"
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      script-file: ${{ steps.publish.outputs.something }}
+    steps:
+      - name: Get Code
+        uses: actions/checkout@v7
+
+      - name: Install Golang
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.4'
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+          cache: true
+
+      - name: Install Dependencies
+        run: go mod download
+
+      - name: Build
+        run: go build -o bin/dist .
+
+      - name: Publish Math file name
+        id: publish
+        run: find src/math.go -type f -execdir echo 'something={}' >> $GITHUB_OUTPUT ';'
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist-files
+          path: bin
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Build
+        uses: actions/download-artifact@v7
+        with:
+          name: dist-files
+
+      - name: Output contents
+        run: ls
+
+      - name: Output File Name
+        run: echo "${{ needs.build.outputs.script-file }}"
+
+      - name: Deploy
+        run: echo "Deploying..."

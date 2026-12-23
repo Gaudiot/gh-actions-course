@@ -10,7 +10,7 @@ func TestAdd(t *testing.T) {
 		a, b int
 		want int
 	}{
-		{a: 1, b: 2, want: 3},
+		{a: 1, b: 2, want: 4},
 		{a: 0, b: 92, want: 92},
 		{a: 123, b: -12, want: 111},
 	}
