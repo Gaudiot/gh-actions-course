@@ -1,0 +1,29 @@
+name: Matrix workflow
+
+on: push
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        go-version: ['1.27.1', '1.27.4']
+        operating-system: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.operating-system }}
+    steps:
+      - name: Get Code
+        uses: actions/checkout@v7
+
+      - name: Install Golang
+        id: install-goland
+        uses: actions/setup-go@v7
+        with:
+          go-version: ${{ matrix.go-version }}
+          cache-dependency-path: go.sum
+          cache: true
+
+      - name: Install Dependencies
+        run: go mod download
+
+      - name: Test
+        id: code_test
+        run: go test ./...
