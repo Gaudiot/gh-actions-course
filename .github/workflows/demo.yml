@@ -35,6 +35,15 @@ jobs:
         if: failure() && steps.code_test.outcome == 'failure'
         run: echo "Uploading test report..."
 
+  report:
+    runs-on: ubuntu-latest
+    if: failure()
+    steps:
+      - name: Output Information
+        run: |
+          echo "Something wen wrong..."
+          echo "${{ github }}"
+    
   build:
     needs: test
     runs-on: ubuntu-latest
