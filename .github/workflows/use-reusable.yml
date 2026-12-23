@@ -5,6 +5,8 @@ on: push
 jobs:
   test:
     runs-on: ubuntu-latest
+    outputs:
+      text-to-echo: ${{ steps.text.outputs.text}}
     steps:
       - name: Get Code
         uses: actions/checkout@v7
@@ -19,7 +21,13 @@ jobs:
 
       - name: run tests
         run: go test ./... -v
+
+      - name: define text
+        id: text
+        run: echo 'text={}' >> $GITHUB_OUTPUT ';'
   
   deploy:
     needs: test
     uses: ./.github/workflows/reusable.yml
+    with:
+      text: ${{ needs.test.outputs.text-to-echo }}

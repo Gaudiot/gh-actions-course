@@ -1,10 +1,17 @@
 name: Reusable Deploy
 
-on: workflow_call
+on: 
+  workflow_call:
+    inputs:
+      text:
+        description: text to echo
+        type: string
+        required: true
+        default: 'Lorem Ipsum'
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Output Information
-        run: echo "Doing something..."
+        run: echo "${{ inputs.text }}"
