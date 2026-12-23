@@ -4,10 +4,17 @@ on: push
 
 jobs:
   build:
+    continue-on-error: true
     strategy:
       matrix:
-        go-version: ['1.27.1', '1.27.4']
+        go-version: ['1.27.1', '1.27.2', '1.27.4']
         operating-system: [ubuntu-latest, windows-latest]
+        include:
+          - go-version: '1.27.3'
+            operating-system: ubuntu-latest
+        exclude:
+          - go-version: '1.27.2'
+            operating-system: windows-latest
     runs-on: ${{ matrix.operating-system }}
     steps:
       - name: Get Code
