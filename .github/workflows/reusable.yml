@@ -8,10 +8,23 @@ on:
         type: string
         required: true
         default: 'Lorem Ipsum'
+    secrets:
+      some-secret:
+        required: false
+    outputs:
+      result:
+        description: The return value
+        value: ${{jobs.build.outputs.result}}
 
 jobs:
   build:
+    outputs:
+      result: ${{ steps.set-return.outputs.step-result }}
     runs-on: ubuntu-latest
     steps:
       - name: Output Information
         run: echo "${{ inputs.text }}"
+
+      - name: Set return
+        id: set-return
+        run: echo "step-result=success" >> $GITHUB_OUTPUT

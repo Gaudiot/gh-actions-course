@@ -31,3 +31,10 @@ jobs:
     uses: ./.github/workflows/reusable.yml
     with:
       text: ${{ needs.test.outputs.text-to-echo }}
+
+  print-reploy:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: print deploy
+        run: echo "${{needs.deploy.outputs.result}}"
