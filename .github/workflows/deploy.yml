@@ -1,0 +1,72 @@
+name: Custom Action
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Code
+        uses: actions/checkout@v7
+
+      - name: Install Golang and Dependencies
+        uses: ./.github/actions/cached-deps
+
+      # - name: Install Golang
+      #   uses: actions/setup-go@v7
+      #   with:
+      #     go-version: '1.27.4'
+      #     go-version-file: go.mod
+      #     cache-dependency-path: go.sum
+      #     cache: true
+
+      # - name: Install Dependencies
+      #   run: go mod download
+
+      - name: Lint
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Code
+        uses: actions/checkout@v7
+
+      - name: Install Golang
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.4'
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+          cache: true
+
+      - name: Install Dependencies
+        run: go mod download
+
+      - name: Build
+        run: go build -o bin/dist .
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist-files
+          path: bin
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Build
+        uses: actions/download-artifact@v7
+        with:
+          name: dist-files
+
+      - name: Output contents
+        run: ls
+
+      - name: Deploy
+        run: echo "Deploying..."
