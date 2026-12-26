@@ -3,13 +3,18 @@ description: 'Get the dependencies and cache them'
 
 inputs:
   caching:
-    description: A boolean value to decide wheter to cache dependencies
+    description: A boolean value to decide whether to cache dependencies
     required: false
     default: false
   text:
     description: Text to echo
     required: false
     default: 'Lorem Ipsum'
+
+outputs:
+  used-cache:
+    description: 'Whether cache was used'
+    value: ${{ steps.install.outputs.cache }}
 
 runs:
   using: composite
@@ -23,7 +28,10 @@ runs:
         cache: ${{ inputs.caching }}
 
     - name: Install Dependencies
-      run: go mod download
+      id: install
+      run: | 
+        go mod download
+        echo "cache='${{ inputs.caching }}'" >> $GITHUB_OUTPUT
       shell: bash
     
     - name: Output Text

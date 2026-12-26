@@ -26,9 +26,13 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Install Golang and Dependencies
+        id: install
         uses: ./.github/actions/cached-deps
         with:
            text: 'abacate'
+
+      - name: Output information
+        run: echo "Was deps cached? ${{ steps.install.outputs.used-cache }}"
 
       - name: Build
         run: go build -o bin/dist .
