@@ -64,3 +64,6 @@ jobs:
         uses: actions/checkout@v7
       - name: Run custom JS action
         uses: ./.github/actions/deploy-s3-javascript
+        with:
+          bucket: 'abacate'
+          dist-folder: 'sorvete'
