@@ -57,3 +57,10 @@ jobs:
 
       - name: Deploy
         run: echo "Deploying..."
+  information:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v7
+      - name: Run custom JS action
+        uses: ./.github/actions/deploy-s3-javascript

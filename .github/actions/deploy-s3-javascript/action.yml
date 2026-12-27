@@ -1,0 +1,14 @@
+name: 'Deploy to AWS S3'
+
+description: 'Action to deploy to AWS S3'
+
+runs:
+  using: node24
+  main: index.js
+  # Sample index.js (vanilla JS, no build required):
+  #
+  #   const fs = require('fs');
+  #   const name = process.env.INPUT_NAME || 'World';
+  #   const greeting = \`Hello ${name}\`;
+  #   console.log(greeting);
+  #   fs.appendFileSync(process.env.GITHUB_OUTPUT, \`greeting=${greeting}\n\`);
