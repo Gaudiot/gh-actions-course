@@ -9,6 +9,10 @@ function run(){
 
     exec.exec(`echo "bucket is ${bucket} and region ${bucketRegion}"`)
 
+    const websiteURL = `http://localhost:3000/fake-s3-url`
+
+    core.setOutput("website-url", websiteURL)
+
     core.notice("Hello World!")
 }
 

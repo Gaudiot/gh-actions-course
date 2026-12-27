@@ -63,7 +63,10 @@ jobs:
       - name: checkout code
         uses: actions/checkout@v7
       - name: Run custom JS action
+        id: deploy
         uses: ./.github/actions/deploy-s3-javascript
         with:
           bucket: 'abacate'
           dist-folder: 'sorvete'
+      - name: Output JS
+        run: echo "${{ steps.deploy.outputs.website-url }}"
